@@ -1,0 +1,129 @@
+{
+  "_about": "Shared link-parser tests. The Rust core and the Zig core both read this file and must give exactly these answers. Each case has some Markdown text and the links the parser should find, in order.",
+  "cases": [
+    { "name": "plain wikilink",
+      "text": "See [[Project Alpha]] for details.",
+      "links": [{ "kind": "wiki", "target": "Project Alpha" }] },
+
+    { "name": "wikilink with alias",
+      "text": "Read [[meeting-notes|the notes]] first.",
+      "links": [{ "kind": "wiki", "target": "meeting-notes" }] },
+
+    { "name": "wikilink with heading",
+      "text": "Jump to [[Recipes#Bread]].",
+      "links": [{ "kind": "wiki", "target": "Recipes" }] },
+
+    { "name": "wikilink with heading and alias",
+      "text": "[[Recipes#Bread|bread]]",
+      "links": [{ "kind": "wiki", "target": "Recipes" }] },
+
+    { "name": "wikilink with folder",
+      "text": "[[work/2026/Plan]]",
+      "links": [{ "kind": "wiki", "target": "work/2026/Plan" }] },
+
+    { "name": "spaces around wikilink target are trimmed",
+      "text": "[[  Spaced Out  ]]",
+      "links": [{ "kind": "wiki", "target": "Spaced Out" }] },
+
+    { "name": "same-note heading link is skipped",
+      "text": "Back to [[#Top]].",
+      "links": [] },
+
+    { "name": "empty wikilink is skipped",
+      "text": "Nothing here: [[]] or [[ | alias ]].",
+      "links": [] },
+
+    { "name": "embedded note counts as a link",
+      "text": "![[diagram]]",
+      "links": [{ "kind": "wiki", "target": "diagram" }] },
+
+    { "name": "wikilink does not cross a line break",
+      "text": "[[broken\nlink]] and [[ok]]",
+      "links": [{ "kind": "wiki", "target": "ok" }] },
+
+    { "name": "unclosed wikilink",
+      "text": "[[never closed and then [[closed]]",
+      "links": [{ "kind": "wiki", "target": "closed" }] },
+
+    { "name": "markdown link to a note",
+      "text": "See [the plan](plan.md).",
+      "links": [{ "kind": "markdown", "target": "plan.md" }] },
+
+    { "name": "markdown link with relative folder",
+      "text": "[up](../ideas/Big%20Idea.md)",
+      "links": [{ "kind": "markdown", "target": "../ideas/Big Idea.md" }] },
+
+    { "name": "markdown link with fragment",
+      "text": "[part](notes/a.md#section-2)",
+      "links": [{ "kind": "markdown", "target": "notes/a.md" }] },
+
+    { "name": "markdown link with title",
+      "text": "[t](b.md \"The B note\")",
+      "links": [{ "kind": "markdown", "target": "b.md" }] },
+
+    { "name": "markdown link in angle brackets",
+      "text": "[t](<My Note.md>)",
+      "links": [{ "kind": "markdown", "target": "My Note.md" }] },
+
+    { "name": "web links are skipped",
+      "text": "[site](https://example.com) [mail](mailto:a@b.c) [x](ftp://x)",
+      "links": [] },
+
+    { "name": "same-note fragment is skipped",
+      "text": "[top](#top)",
+      "links": [] },
+
+    { "name": "image counts as a link",
+      "text": "![chart](images/chart.png)",
+      "links": [{ "kind": "markdown", "target": "images/chart.png" }] },
+
+    { "name": "brackets without a link",
+      "text": "An array [1, 2, 3] and (a note).",
+      "links": [] },
+
+    { "name": "both kinds in order",
+      "text": "First [[One]], then [two](two.md), then [[Three|3]].",
+      "links": [
+        { "kind": "wiki", "target": "One" },
+        { "kind": "markdown", "target": "two.md" },
+        { "kind": "wiki", "target": "Three" }
+      ] },
+
+    { "name": "inline code is skipped",
+      "text": "Type `[[not a link]]` but [[real]].",
+      "links": [{ "kind": "wiki", "target": "real" }] },
+
+    { "name": "double backtick code is skipped",
+      "text": "``code with ` and [[nope]]`` then [[yes]]",
+      "links": [{ "kind": "wiki", "target": "yes" }] },
+
+    { "name": "fenced code block is skipped",
+      "text": "Before [[a]]\n```\n[[inside]] [x](inside.md)\n```\nAfter [[b]]",
+      "links": [
+        { "kind": "wiki", "target": "a" },
+        { "kind": "wiki", "target": "b" }
+      ] },
+
+    { "name": "tilde fence is skipped",
+      "text": "~~~js\n[[inside]]\n~~~\n[[outside]]",
+      "links": [{ "kind": "wiki", "target": "outside" }] },
+
+    { "name": "escaped bracket is not a link",
+      "text": "\\[[not]] and \\[no](no.md) but [[yes]]",
+      "links": [{ "kind": "wiki", "target": "yes" }] },
+
+    { "name": "non-English text",
+      "text": "Voir [[Café Crème]] et [résumé](Résumé.md).",
+      "links": [
+        { "kind": "wiki", "target": "Café Crème" },
+        { "kind": "markdown", "target": "Résumé.md" }
+      ] },
+
+    { "name": "windows line endings",
+      "text": "[[one]]\r\n[[two]]\r\n",
+      "links": [
+        { "kind": "wiki", "target": "one" },
+        { "kind": "wiki", "target": "two" }
+      ] }
+  ]
+}

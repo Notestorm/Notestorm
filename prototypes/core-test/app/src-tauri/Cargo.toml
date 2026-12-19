@@ -1,0 +1,27 @@
+[package]
+name = "notestorm-core-test-app"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "The shared Tauri shell for the core-language test. The same app runs on either core."
+publish = false
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+
+# The two cores. Exactly one is used: Rust by default, Zig with `--features zig-core`.
+notestorm-core-rust = { path = "../../core-rust", optional = true }
+notestorm-core-zig = { path = "../../core-zig-rs", optional = true }
+
+[features]
+default = ["rust-core"]
+rust-core = ["dep:notestorm-core-rust"]
+zig-core = ["dep:notestorm-core-zig"]

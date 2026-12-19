@@ -1,0 +1,50 @@
+{
+  "_about": "Shared Storm tests for the folder mini-storm/. Both cores must give exactly these answers. Search hits are best first; ties are broken by path.",
+  "storm": "mini-storm",
+  "note_count": 7,
+  "link_count": 12,
+  "broken_link_count": 3,
+  "backlinks": [
+    { "path": "Garden Plan.md", "from": ["Home.md", "journal/Café.md", "projects/Rocket.md"] },
+    { "path": "Home.md", "from": ["Reading.md", "projects/home.md"] },
+    { "path": "Reading.md", "from": ["Home.md"] },
+    { "path": "journal/2026-12-01.md", "from": ["Garden Plan.md"] },
+    { "path": "projects/Rocket.md", "from": ["Home.md", "journal/2026-12-01.md"] },
+    { "path": "projects/home.md", "from": [] },
+    { "path": "journal/Café.md", "from": [] },
+    { "path": "Missing Note.md", "from": [] }
+  ],
+  "searches": [
+    { "query": "tomatoes", "limit": 10, "hits": [
+      { "path": "Garden Plan.md", "title": "Garden plan", "score": 2 },
+      { "path": "journal/2026-12-01.md", "title": "December 1", "score": 1 },
+      { "path": "projects/home.md", "title": "home", "score": 1 } ] },
+    { "query": "tomato", "limit": 10, "hits": [
+      { "path": "projects/home.md", "title": "home", "score": 3 },
+      { "path": "Garden Plan.md", "title": "Garden plan", "score": 2 },
+      { "path": "journal/2026-12-01.md", "title": "December 1", "score": 1 } ] },
+    { "query": "garden soil", "limit": 10, "hits": [
+      { "path": "Garden Plan.md", "title": "Garden plan", "score": 3 } ] },
+    { "query": "water rocket", "limit": 10, "hits": [
+      { "path": "projects/Rocket.md", "title": "Rocket project", "score": 4 } ] },
+    { "query": "Café", "limit": 10, "hits": [
+      { "path": "journal/Café.md", "title": "Café notes", "score": 2 } ] },
+    { "query": "CAFÉ", "limit": 10, "hits": [] },
+    { "query": "", "limit": 10, "hits": [] },
+    { "query": "   ", "limit": 10, "hits": [] },
+    { "query": "zzz", "limit": 10, "hits": [] },
+    { "query": "the", "limit": 2, "hits": [
+      { "path": "journal/2026-12-01.md", "title": "December 1", "score": 3 },
+      { "path": "Home.md", "title": "Home", "score": 2 } ] },
+    { "query": "link", "limit": 10, "hits": [
+      { "path": "Garden Plan.md", "title": "Garden plan", "score": 1 },
+      { "path": "journal/Café.md", "title": "Café notes", "score": 1 } ] },
+    { "query": "garden", "limit": 10, "hits": [
+      { "path": "Garden Plan.md", "title": "Garden plan", "score": 2 },
+      { "path": "projects/Rocket.md", "title": "Rocket project", "score": 2 },
+      { "path": "Home.md", "title": "Home", "score": 1 },
+      { "path": "Reading.md", "title": "Reading list", "score": 1 },
+      { "path": "journal/2026-12-01.md", "title": "December 1", "score": 1 },
+      { "path": "journal/Café.md", "title": "Café notes", "score": 1 } ] }
+  ]
+}

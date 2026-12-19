@@ -1,0 +1,17 @@
+[package]
+name = "notestorm-core-rust"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Notestorm core-language test: link parser and note search, written in Rust."
+publish = false
+
+[lib]
+name = "notestorm_core_rust"
+path = "src/lib.rs"
+
+# No dependencies on purpose: the core uses only Rust's standard library,
+# just like the Zig core uses only Zig's.
+
+[dev-dependencies]
+serde_json = "1"
