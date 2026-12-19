@@ -1,0 +1,15 @@
+{
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "wasm_file_bytes": 104286,
+  "import_ms": 6180.299999952316,
+  "open_ms": 591.2000000476837,
+  "read_ms": 470.59999990463257,
+  "index_ms": 123.39999985694885,
+  "notes": 5000,
+  "links": 20081,
+  "broken_links": 953,
+  "words": 11614,
+  "wasm_memory_bytes": 26476544,
+  "search_median_ms": 0.01350000023841858,
+  "search_p95_ms": 0.01899999976158142
+}

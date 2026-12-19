@@ -35,6 +35,30 @@ fn main() {
         return;
     }
 
+    // Dump mode: write every search result (and the first hit's backlinks)
+    // in the same format the browser benchmark saves, so the two can be compared.
+    if args.get(1).map(String::as_str) == Some("--dump") {
+        let out = PathBuf::from(&args[2]);
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../testdata/storm-5000");
+        let storm = rust_core::Storm::open(&dir).unwrap();
+        let queries = std::fs::read_to_string(dir.join(".notestorm/queries.txt")).unwrap();
+        let mut text = String::new();
+        for q in queries.lines().filter(|l| !l.is_empty()) {
+            let hits = storm.search(q, SEARCH_LIMIT);
+            for h in &hits {
+                text.push_str(&format!("{q}\t{}\t{}\t{}\n", h.path, h.title, h.score));
+            }
+            if let Some(first) = hits.first() {
+                for from in storm.backlinks(&first.path) {
+                    text.push_str(&format!("{q}\tbacklink\t{from}\n"));
+                }
+            }
+        }
+        std::fs::write(&out, text).unwrap();
+        println!("Wrote {}", out.display());
+        return;
+    }
+
     let storm_dir = args
         .get(1)
         .map(PathBuf::from)

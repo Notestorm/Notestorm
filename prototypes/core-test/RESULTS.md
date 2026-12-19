@@ -36,6 +36,37 @@ ADR-014.
 Open times vary by about 25% from run to run (disk cache, other apps), so
 treat them as ranges. Zig was faster in every run.
 
+## Browser (WebAssembly)
+
+Added 2026-12-18. The Rust core compiled to WebAssembly, run in a Web Worker,
+with the notes in OPFS. Same 5,000-note test Storm, same 200 queries.
+
+| Measure | Chrome 158 | Firefox 160 (Zen) | Plan target |
+|---|---|---|---|
+| `.wasm` file | 102 KB (34 KB gzipped) | same file | |
+| Whole web app (HTML, JS, CSS, `.wasm`) | 165 KB (55 KB gzipped) | same | |
+| Open the Storm: read from OPFS + build the index (median of 5) | 591 ms (471 + 123) | 622 ms (491 + 132) | under 20 s |
+| Search, two-word query, median | 0.014 ms | 0.045 ms | under 100 ms |
+| Search, 95th percentile | 0.019 ms | 0.08 ms | |
+| WebAssembly memory after opening | 26.5 MB | 26.5 MB | under 200 MB |
+| Same answers as the desktop core? | yes, every result and backlink | yes | must match |
+| One-time import of the test Storm into OPFS | 6.2 s | 17.4 s | |
+
+- **Indexing in WebAssembly is quick**: about 125 ms in both browsers (the
+  desktop app's whole open, file reading included, is about 210 ms). Most of
+  the browser's open time is reading 5,000 files out of OPFS.
+  Reading 64 files at a time made that about 3 times faster than one at a time.
+- **Firefox's search times are rough.** Firefox rounds its timer much more
+  coarsely than Chrome, so its numbers are averages over 200 runs of each query
+  and may overstate the gap. Both are thousands of times under the target.
+- **Import** here fetches the files from the dev server, then writes them into
+  OPFS. A real folder upload skips the fetch, so it should be quicker; I could
+  only test that path with a few files, not the whole Storm.
+- **Memory** is the WebAssembly module's memory, which only grows, so it is the
+  peak. It does not count the page's own JavaScript memory.
+- Firefox needed one fix: the page now waits for the worker to say it is ready
+  before sending it work. Without that, Firefox never answered.
+
 ## Glue code
 
 Lines of code, not counting blank lines or comments (`tools/count-lines.sh`):
@@ -97,11 +128,8 @@ replace or join these**: the plan says ease of writing means *your* hours and
 
 ## Not measured yet
 
-- **WebAssembly in Chrome and Firefox.** The plan wants each core's `.wasm` size
-  and its speed in both browsers. Both cores already separate file reading from
-  indexing (`Storm::from_files` in Rust, `Storm.fromFiles` in Zig), so a browser
-  build can hand them notes directly. This needs the Rust WebAssembly target
-  (`rustup target add wasm32-unknown-unknown`) and a small test page.
+- **WebAssembly for the Zig core.** Only the Rust core was built for browsers,
+  since Rust was chosen before the browser work started.
 - **The app by hand.** Both apps build and launch, but I could not click
   through them from here. Please try `npm run app:rust` and `npm run app:zig`
   (see README.md) and check that opening the Storm, searching and backlinks

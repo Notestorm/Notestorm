@@ -1,0 +1,15 @@
+[package]
+name = "notestorm-core-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "The Rust core, wrapped so a web page can call it as WebAssembly."
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+notestorm-core-rust = { path = "../core-rust" }
+# Must match the wasm-bindgen command-line tool's version exactly.
+wasm-bindgen = "=0.2.130"

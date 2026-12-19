@@ -1728,6 +1728,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "notestorm-core-wasm"
+version = "0.1.0"
+dependencies = [
+ "notestorm-core-rust",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "notestorm-core-zig"
 version = "0.1.0"
 dependencies = [

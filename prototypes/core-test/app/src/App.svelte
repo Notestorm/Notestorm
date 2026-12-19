@@ -15,17 +15,35 @@
   let error = $state("");
   let opening = $state(false);
 
+  let status = $state("");
+
   // Runs once when the page loads.
-  core.appInfo().then((app) => {
-    coreName = app.core;
-    folder = app.default_storm;
-  });
+  core.coreName().then((name) => (coreName = name));
+  core.defaultStormPath().then((path) => (folder = path));
+
+  // Browser only: the person picked a folder to import.
+  async function importPicked(event: Event) {
+    const files = (event.target as HTMLInputElement).files;
+    if (!files || files.length === 0) return;
+    error = "";
+    opening = true;
+    status = `Copying ${files.length.toLocaleString()} files into the browser…`;
+    try {
+      const done = await core.importFolder(files);
+      status = `Imported ${done.files.toLocaleString()} notes in ${done.import_ms.toFixed(0)} ms.`;
+      await open();
+    } catch (e) {
+      error = String(e);
+    } finally {
+      opening = false;
+    }
+  }
 
   async function open() {
     error = "";
     opening = true;
     try {
-      info = await core.openStorm(folder);
+      info = core.isDesktop ? await core.openStorm(folder) : await core.openStoredStorm();
       result = null;
       selected = null;
       if (query) await runSearch();
@@ -58,10 +76,22 @@
     <span class="badge">{coreName} core</span>
   </header>
 
-  <form class="row" onsubmit={(e) => { e.preventDefault(); open(); }}>
-    <input class="grow" bind:value={folder} placeholder="Folder of Markdown notes" />
-    <button disabled={opening}>{opening ? "Opening…" : "Open Storm"}</button>
-  </form>
+  {#if core.isDesktop}
+    <form class="row" onsubmit={(e) => { e.preventDefault(); open(); }}>
+      <input class="grow" bind:value={folder} placeholder="Folder of Markdown notes" />
+      <button disabled={opening}>{opening ? "Opening…" : "Open Storm"}</button>
+    </form>
+  {:else}
+    <div class="row">
+      <label class="button">
+        Import a folder…
+        <!-- webkitdirectory lets the person pick a whole folder (Chrome and Firefox). -->
+        <input type="file" webkitdirectory multiple hidden onchange={importPicked} disabled={opening} />
+      </label>
+      <button onclick={open} disabled={opening}>{opening ? "Opening…" : "Open stored Storm"}</button>
+      <span class="stats">{status}</span>
+    </div>
+  {/if}
 
   {#if error}<p class="error">{error}</p>{/if}
 
@@ -70,6 +100,10 @@
       {info.notes.toLocaleString()} notes · {info.links.toLocaleString()} links
       ({info.broken_links.toLocaleString()} broken) · {info.words.toLocaleString()} words ·
       opened in {info.open_ms.toFixed(0)} ms
+      {#if info.index_ms !== undefined}
+        (reading {info.read_ms?.toFixed(0)} ms, indexing {info.index_ms.toFixed(0)} ms,
+        WebAssembly memory {((info.wasm_memory_bytes ?? 0) / 1e6).toFixed(1)} MB)
+      {/if}
     </p>
 
     <input class="search" bind:value={query} oninput={runSearch} placeholder="Search notes…" />
@@ -119,11 +153,11 @@
   h1 { font-size: 20px; margin: 0; }
   h2 { font-size: 15px; margin: 0 0 4px; }
   .badge { background: #e8f0fe; color: #1a56db; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
-  .row { display: flex; gap: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; }
   .grow { flex: 1; }
   input { font: inherit; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; }
   .search { font-size: 17px; }
-  button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #ccc; background: white; cursor: pointer; }
+  button, .button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #ccc; background: white; cursor: pointer; }
   .stats { color: #666; font-size: 13px; margin: 0; }
   .error { color: #b00020; margin: 0; }
   .columns { display: flex; gap: 16px; flex: 1; min-height: 0; }

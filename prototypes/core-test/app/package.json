@@ -11,7 +11,10 @@
     "app:rust": "tauri dev",
     "app:zig": "tauri dev --features zig-core",
     "build:rust": "tauri build",
-    "build:zig": "tauri build --features zig-core"
+    "build:zig": "tauri build --features zig-core",
+    "build:wasm": "cargo build --profile wasm-release --target wasm32-unknown-unknown -p notestorm-core-wasm && wasm-bindgen --target web --out-dir src/web/pkg ../target/wasm32-unknown-unknown/wasm-release/notestorm_core_wasm.wasm",
+    "web": "npm run build:wasm && vite",
+    "build:web": "npm run build:wasm && vite build --outDir dist-web"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

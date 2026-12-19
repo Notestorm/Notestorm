@@ -6,3 +6,4 @@ app/src-tauri/gen/
 zig-out/
 .zig-cache/
 results/*.raw
+app/dist-web/
