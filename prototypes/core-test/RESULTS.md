@@ -12,6 +12,14 @@ so on the plan's own rule, **ease of writing decides**, and the glue-code gap
 (0 lines vs 366) points that way toward Rust. The WebAssembly half of the test
 is not done yet (see "Not measured yet").
 
+## Decision
+
+**Decided 2026-12-18: the prototype's core is written in Rust.** Athindra
+chose Rust because it is more mature (Zig is not yet 1.0) and works directly
+with Tauri, with no C header or glue code. The Zig core stays in this folder
+for reference but is no longer developed. Record this in the master plan's
+ADR-014.
+
 ## Numbers
 
 | Measure | Rust core | Zig core | Plan target |
