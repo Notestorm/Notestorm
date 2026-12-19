@@ -1,0 +1,12 @@
+[package]
+name = "notestorm-bench"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Measures both cores on the same test Storm and checks they agree."
+publish = false
+
+[dependencies]
+notestorm-core-rust = { path = "../core-rust" }
+notestorm-core-zig = { path = "../core-zig-rs" }
+libc = "0.2"

@@ -1,0 +1,9 @@
+target/
+testdata/storm-*/
+node_modules/
+app/dist/
+app/src-tauri/gen/
+zig-out/
+.zig-cache/
+results/*.raw
+app/dist-web/

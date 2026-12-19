@@ -1,0 +1,17 @@
+# One Cargo workspace for everything Rust in the core-language test, so all
+# crates share one build folder (target/) and one lock file.
+[workspace]
+resolver = "2"
+members = ["core-rust", "core-rust-wasm", "core-zig-rs", "bench", "app/src-tauri"]
+
+[profile.release]
+# Smaller, faster release builds; used for the app-size and speed numbers.
+lto = true
+codegen-units = 1
+strip = true
+
+# The WebAssembly build: like release, but wasm-bindgen needs the symbols
+# that `strip` would remove.
+[profile.wasm-release]
+inherits = "release"
+strip = false
